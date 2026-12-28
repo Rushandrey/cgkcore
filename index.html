@@ -681,6 +681,35 @@
     flex-shrink: 0;
   }
   #clean-request-bar.hidden { display: none; }
+  @media (max-width: 768px) {
+    #chat-screen header {
+      flex-wrap: wrap !important;
+      padding: 8px 10px !important;
+      gap: 6px !important;
+    }
+    #chat-screen .header-left {
+      order: 1;
+      flex: 1 1 55% !important;
+      min-width: 0 !important;
+    }
+    #chat-screen .back-btn {
+      flex-shrink: 0 !important;
+      font-size: 24px !important;
+      padding: 2px 10px 2px 2px !important;
+      color: #64b5f6 !important;
+    }
+    #chat-screen #online-toggle-btn {
+      order: 2;
+      flex-shrink: 0 !important;
+    }
+    #chat-screen #chat-wallpaper-btn,
+    #chat-screen #open-room-files-btn,
+    #chat-screen .theme-switch-group,
+    #chat-screen #chat-clear-all-btn,
+    #chat-screen #chat-storage-pill {
+      order: 3;
+    }
+  }
 </style>
 </head>
 <body>
