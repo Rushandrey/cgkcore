@@ -54,7 +54,8 @@
   #online-drawer.hidden { display: none; }
   .online-user-chip { background: #1e2c3a; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
 
-  #chat-messages { flex: 1; overflow-y: auto; padding: 14px 12px; display: flex; flex-direction: column; gap: 10px; scroll-behavior: smooth; width: 100%; }
+  #chat-messages { flex: 1; overflow-y: auto; padding: 14px 12px; display: flex; flex-direction: column; gap: 10px; width: 100%; contain: content; }
+  .msg-row { content-visibility: auto; contain-intrinsic-size: 64px; }
   
   .date-divider { align-self: center; background: rgba(24, 37, 51, 0.9); color: #8c9aa8; font-size: 12px; font-weight: 600; padding: 4px 14px; border-radius: 14px; margin: 8px 0 4px 0; border: 1px solid rgba(82, 136, 193, 0.2); box-shadow: 0 2px 6px rgba(0,0,0,0.2); user-select: none; }
 
@@ -710,6 +711,232 @@
       order: 3;
     }
   }
+
+  .msg-row.pinned-msg .msg-bubble {
+    border: 2px solid #f0b429 !important;
+    box-shadow: 0 0 14px rgba(240, 180, 41, 0.35), inset 0 0 12px rgba(240, 180, 41, 0.12) !important;
+  }
+  .msg-row.pinned-msg .msg-top-bar::before {
+    content: "📌 Закреплено";
+    font-size: 11px;
+    font-weight: 700;
+    color: #f0b429;
+    background: rgba(240, 180, 41, 0.16);
+    border: 1px solid rgba(240, 180, 41, 0.4);
+    padding: 1px 6px;
+    border-radius: 6px;
+    margin-right: 6px;
+  }
+  #chat-settings-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(9, 15, 24, 0.86);
+    z-index: 340;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  #chat-settings-modal.hidden { display: none; }
+  .settings-sheet {
+    background: #17212b;
+    border: 1px solid #2b5278;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 340px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+  }
+  .settings-sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 4px;
+  }
+  .settings-item-btn {
+    background: #242f3d;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #f5f5f5;
+    padding: 11px 14px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
+  }
+  .settings-item-btn:hover {
+    background: #2f3d4f;
+    border-color: #5288c1;
+  }
+  .settings-item-btn.danger {
+    color: #ff6b6b;
+    border-color: rgba(255, 107, 107, 0.25);
+  }
+
+  #chat-screen header {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    padding: 8px 10px 8px 8px !important;
+    gap: 8px !important;
+  }
+  #chat-screen .header-left {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    order: 1 !important;
+  }
+  #chat-screen .back-btn {
+    order: -1 !important;
+    flex: 0 0 42px !important;
+    width: 42px !important;
+    height: 40px !important;
+    min-width: 42px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #242f3d !important;
+    border: 1px solid rgba(100, 181, 246, 0.35) !important;
+    border-radius: 10px !important;
+    color: #90caf9 !important;
+    font-size: 22px !important;
+    font-weight: 700 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    line-height: 1 !important;
+  }
+  #chat-screen .back-btn:active {
+    transform: scale(0.95);
+    background: #2f3d4f !important;
+  }
+  #chat-screen .header-info {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+  }
+  #chat-screen #chat-storage-pill {
+    order: 2 !important;
+    flex-shrink: 0 !important;
+    font-size: 11px !important;
+  }
+  #chat-screen #open-chat-settings-btn {
+    order: 3 !important;
+    flex: 0 0 40px !important;
+    width: 40px !important;
+    height: 40px !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 10px !important;
+  }
+  #chat-screen #online-toggle-btn {
+    order: 4 !important;
+    flex-shrink: 0 !important;
+    padding: 6px 9px !important;
+  }
+
+  #open-account-settings-btn {
+    padding: 7px 12px;
+    font-size: 18px;
+    color: #90caf9;
+    border: 1px solid rgba(100, 181, 246, 0.4);
+    border-radius: 10px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  #account-settings-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(9, 15, 24, 0.88);
+    z-index: 350;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  #account-settings-modal.hidden { display: none; }
+  .acc-sheet {
+    background: #17212b;
+    border: 1px solid #2b5278;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 370px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+    max-height: 92dvh;
+    overflow-y: auto;
+  }
+  .acc-preview-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 0;
+  }
+  .acc-avatar-preview {
+    width: 78px;
+    height: 78px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    font-weight: 800;
+    color: #fff;
+    text-transform: uppercase;
+    background-size: cover;
+    background-position: center;
+    border: 3px solid #64b5f6;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+    overflow: hidden;
+  }
+  .acc-code-box {
+    background: #242f3d;
+    border: 1px dashed #5288c1;
+    border-radius: 10px;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .acc-field-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13px;
+    color: #b0bec5;
+  }
+  .acc-field-row input[type="color"] {
+    width: 44px;
+    height: 30px;
+    border: none;
+    background: none;
+    cursor: pointer;
+  }
+  .msg-avatar {
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
+  }
 </style>
 </head>
 <body>
@@ -741,6 +968,58 @@
   <div class="files-modal-list" id="group-members-list"></div>
 </div>
 
+<div id="account-settings-modal" class="hidden">
+  <div class="acc-sheet">
+    <div class="settings-sheet-head">
+      <strong style="color:#64b5f6;font-size:17px;">Настройки аккаунта</strong>
+      <button class="btn-danger" id="close-account-settings-btn" style="padding:5px 10px;font-size:12px;">Закрыть</button>
+    </div>
+    <div class="acc-preview-wrap">
+      <div id="acc-avatar-preview" class="acc-avatar-preview">А</div>
+      <div style="display:flex;gap:8px;">
+        <input type="file" id="acc-avatar-input" accept="image/*" style="display:none">
+        <button type="button" class="btn-secondary" id="acc-pick-avatar-btn" style="color:#90caf9;">Загрузить фото</button>
+        <button type="button" class="btn-secondary" id="acc-clear-avatar-btn" style="color:#ff6b6b;">Убрать фото</button>
+      </div>
+    </div>
+    <div class="acc-code-box">
+      <div>
+        <div style="font-size:11px;color:#8c9aa8;">Твой личный код друга:</div>
+        <strong id="acc-modal-friend-code" style="font-size:17px;color:#81c784;letter-spacing:1px;">#----</strong>
+      </div>
+      <button type="button" class="btn-secondary" id="acc-copy-code-btn" style="color:#fff;">Копировать</button>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:4px;">
+      <label style="font-size:12px;color:#8c9aa8;">Твой ник:</label>
+      <input type="text" id="acc-edit-nick" placeholder="Введи новый ник" maxlength="24">
+    </div>
+    <div class="acc-field-row">
+      <span>Цвет круга аватарки и ника:</span>
+      <input type="color" id="acc-edit-color" value="#64b5f6">
+    </div>
+    <div class="acc-field-row">
+      <span>Цвет обводки аватарки:</span>
+      <input type="color" id="acc-edit-border" value="#64b5f6">
+    </div>
+    <button type="button" class="btn-primary" id="acc-save-settings-btn">Сохранить изменения</button>
+  </div>
+</div>
+
+<div id="chat-settings-modal" class="hidden">
+  <div class="settings-sheet">
+    <div class="settings-sheet-head">
+      <strong style="color:#64b5f6;font-size:16px;">Настройки чата</strong>
+      <button class="btn-danger" id="close-chat-settings-btn" style="padding:5px 10px;font-size:12px;">Закрыть</button>
+    </div>
+    <button class="settings-item-btn" id="set-wallpaper-btn"><span>🖼️ Обои чата</span><span style="font-size:12px;color:#8c9aa8;">Выбрать / Сброс</span></button>
+    <button class="settings-item-btn" id="set-files-btn"><span>📁 Все файлы и медиа</span><span style="font-size:12px;color:#81c784;">Открыть</span></button>
+    <button class="settings-item-btn" id="set-ny-btn"><span>🎄 Новогодний стиль</span><span id="set-ny-state" style="font-size:12px;color:#ffe082;">Вкл</span></button>
+    <button class="settings-item-btn" id="set-neon-btn"><span>✨ Неоновый стиль</span><span id="set-neon-state" style="font-size:12px;color:#80deea;">Выкл</span></button>
+    <button class="settings-item-btn hidden" id="set-bot-btn"><span>🤖 Нейросеть @г</span><span id="set-bot-state" style="font-size:12px;color:#8c9aa8;">Выкл</span></button>
+    <button class="settings-item-btn danger" id="set-clear-btn"><span>🗑️ Очистить чат</span><span style="font-size:12px;">Кроме закрепов</span></button>
+  </div>
+</div>
+
 <div id="lightbox" class="hidden">
   <img id="lightbox-img" src="" alt="">
 </div>
@@ -763,9 +1042,9 @@
   <header>
     <div class="header-info">
       <span class="header-title">Мои чаты</span>
-      <span class="header-sub" id="profile-subtitle">Профиль</span>
+      <span class="header-sub" id="profile-subtitle">Профиль</span><span class="header-sub" id="profile-friend-code" style="color:#81c784;font-weight:700;margin-top:2px;">Мой код друга: ...</span>
     </div>
-    <div style="display:flex;gap:6px;align-items:center;"><div class="theme-switch-group"><button class="theme-chip-btn" id="rooms-ny-btn" title="Вкл/Выкл Новогодний стиль (Ёлка и снег)">🎄</button><button class="theme-chip-btn" id="rooms-neon-btn" title="Вкл/Выкл Неоновый стиль">✨</button></div><button class="btn-secondary" id="account-logout-btn">Сменить аккаунт</button></div>
+    <div style="display:flex;gap:6px;align-items:center;"><div class="theme-switch-group"><button class="theme-chip-btn" id="rooms-ny-btn" title="Вкл/Выкл Новогодний стиль (Ёлка и снег)">🎄</button><button class="theme-chip-btn" id="rooms-neon-btn" title="Вкл/Выкл Неоновый стиль">✨</button></div><button class="btn-secondary" id="open-account-settings-btn" title="Настройки аккаунта">⚙️</button><button class="btn-secondary" id="account-logout-btn">Сменить аккаунт</button></div>
   </header>
   <div id="rooms-garland-bar" class="garland-bar"></div>
 
@@ -789,7 +1068,7 @@
       <span class="section-label" id="add-room-card-label">Добавить друга (личный чат 1 на 1)</span>
       <div class="add-room-row">
         <select id="new-room-type" class="type-select">
-          <option value="chat">Личный чат (макс. 2 чел.)</option>
+          <option value="chat">Друзья (личный чат 1 на 1)</option>
           <option value="group">Группа (много чел.)</option>
         </select>
         <input type="text" id="new-room-code" placeholder="Ник друга (например, Саня)" maxlength="32">
@@ -801,11 +1080,11 @@
     </div>
 
     <div class="tabs-bar">
-      <button class="tab-btn active" id="tab-chats">Личные чаты</button>
+      <button class="tab-btn active" id="tab-chats">Друзья</button>
       <button class="tab-btn" id="tab-groups">Группы</button>
     </div>
 
-    <span class="section-label" id="list-section-label">Сохранённые личные чаты</span>
+    <span class="section-label" id="list-section-label">Мои друзья</span>
     <div id="room-list"></div>
   </div>
 </div>
@@ -820,11 +1099,16 @@
       </div>
     </div>
     <input type="file" id="wallpaper-input" accept="image/*" style="display:none">
-    <button id="chat-wallpaper-btn" class="btn-secondary" title="Поставить своё фото на фон чата (или сбросить)" style="padding:5px 8px;font-size:14px;color:#90caf9;border:1px solid rgba(100,181,246,0.3);">🖼️</button>
-    <button id="open-room-files-btn" class="btn-secondary" title="Все файлы, фото и голосовые этого чата" style="padding:5px 8px;font-size:13px;color:#81c784;border:1px solid rgba(76,175,80,0.35);">📁</button>
-    <div class="theme-switch-group"><button class="theme-chip-btn" id="chat-ny-btn" title="Вкл/Выкл Новогодний стиль (Ёлка и снег)" style="padding:4px 7px;font-size:13px;">🎄</button><button class="theme-chip-btn" id="chat-neon-btn" title="Вкл/Выкл Неоновый стиль" style="padding:4px 7px;font-size:13px;">✨</button></div>
-    <button id="chat-clear-all-btn" class="btn-secondary" style="padding:5px 8px;font-size:11px;color:#ff6b6b;" title="Удалить все сообщения в чате, кроме закреплённых">Очистить</button>
-    <span id="chat-storage-pill" class="storage-badge" style="margin-right:4px;"><span id="chat-storage-text">0 МБ</span><span id="chat-storage-warn" class="warn-bang hidden">!</span></span>
+    <div style="display:none;">
+      <button id="chat-wallpaper-btn"></button>
+      <button id="open-room-files-btn"></button>
+      <button id="chat-ny-btn"></button>
+      <button id="chat-neon-btn"></button>
+      <button id="chat-clear-all-btn"></button>
+      <button id="toggle-group-bot-btn"></button>
+    </div>
+    <span id="chat-storage-pill" class="storage-badge" style="margin-right:2px;"><span id="chat-storage-text">0.00 МБ</span><span id="chat-storage-warn" class="warn-bang hidden">!</span></span>
+    <button id="open-chat-settings-btn" class="btn-secondary" title="Настройки чата" style="padding:6px 10px;font-size:15px;color:#90caf9;border:1px solid rgba(100,181,246,0.35);flex-shrink:0;">⚙️</button>
     <button class="online-pill" id="online-toggle-btn" title="Показать кто в сети">
       <span class="online-dot"></span>
       <span id="online-count-text">Онлайн: 1</span>
@@ -835,12 +1119,9 @@
   <div id="chat-bg-layer">
   <div id="chat-drag-overlay" class="hidden">Отпусти файлы, чтобы положить в карман (до 55 шт.)</div>
   <div id="online-drawer" class="hidden"></div>
-  <div id="group-bot-bar" class="hidden" style="background:#131c26;border-bottom:1px solid #0b121b;padding:8px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-shrink:0;flex-wrap:wrap;">
-    <span id="group-bot-status" style="font-size:12px;color:#8c9aa8;font-weight:600;">Бот Google AI не добавлен в группу</span>
-    <div style="display:flex;gap:6px;align-items:center;">
-      <button id="open-group-members-btn" class="btn-secondary" style="padding:6px 10px;font-size:12px;color:#90caf9;border:1px solid rgba(100,181,246,0.4);">👥 Участники (1)</button>
-      <button id="toggle-group-bot-btn" class="btn-secondary" style="padding:6px 10px;font-size:12px;color:#81c784;border:1px solid rgba(76,175,80,0.4);">+ Нейросеть</button>
-    </div>
+  <div id="group-bot-bar" class="hidden" style="background:#131c26;border-bottom:1px solid #0b121b;padding:7px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-shrink:0;">
+    <span id="group-bot-status" style="font-size:12px;color:#8c9aa8;font-weight:600;">Бот Google AI выключен</span>
+    <button id="open-group-members-btn" class="btn-secondary" style="padding:5px 10px;font-size:12px;color:#90caf9;border:1px solid rgba(100,181,246,0.4);">👥 Участники (1)</button>
   </div>
   <div id="clean-request-bar" class="hidden">
     <span id="clean-request-text" style="font-size:12px;color:#fcd34d;font-weight:600;">Запрос на очистку чата...</span>
@@ -1473,7 +1754,150 @@
     }
   }
 
+  let myFriendCode = "";
+  const profileFriendCodeEl = document.getElementById("profile-friend-code");
+
+  function generateFourDigitCode() {
+    return String(Math.floor(1000 + Math.random() * 9000));
+  }
+
+  function generateSecretRoomId() {
+    const chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789";
+    let res = "prv_";
+    for (let i = 0; i < 16; i++) {
+      res += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+    return res + "_" + Date.now().toString(36);
+  }
+
+  async function ensureMyFriendCode(accKey, nick, color) {
+    try {
+      const codeRef = ref(db, "users/" + accKey + "/friendCode");
+      const snap = await get(codeRef);
+      if (snap.exists() && snap.val()) {
+        myFriendCode = String(snap.val());
+      } else {
+        let candidate = generateFourDigitCode();
+        for (let attempt = 0; attempt < 25; attempt++) {
+          const checkSnap = await get(ref(db, "friend_codes/" + candidate));
+          if (!checkSnap.exists()) break;
+          candidate = generateFourDigitCode();
+        }
+        myFriendCode = candidate;
+        await set(codeRef, myFriendCode);
+      }
+      await set(ref(db, "friend_codes/" + myFriendCode), {
+        accKey: accKey,
+        nick: nick,
+        color: color || "#64b5f6"
+      });
+      if (profileFriendCodeEl) {
+        profileFriendCodeEl.textContent = "Твой код друга: #" + myFriendCode;
+      }
+    } catch (e) {}
+  }
+
+  async function connectWithFriendByNickAndCode(targetNickRaw, targetCodeRaw, customTitleRaw) {
+    const targetNick = targetNickRaw.trim();
+    const targetCode = targetCodeRaw.trim().replace(/^#/, "");
+    if (!targetNick || !targetCode) {
+      throw new Error("Введи и ник друга, и его 4-значный код!");
+    }
+    if (targetCode === myFriendCode) {
+      throw new Error("Нельзя добавить самого себя в друзья!");
+    }
+    const codeSnap = await get(ref(db, "friend_codes/" + targetCode));
+    if (!codeSnap.exists() || !codeSnap.val()) {
+      throw new Error("Друг с кодом #" + targetCode + " не найден!");
+    }
+    const friendInfo = codeSnap.val();
+    if ((friendInfo.nick || "").trim().toLowerCase() !== targetNick.toLowerCase()) {
+      throw new Error("Код #" + targetCode + " принадлежит другому нику!");
+    }
+    const friendAccKey = friendInfo.accKey;
+    if (!friendAccKey || friendAccKey === userSession.accKey) {
+      throw new Error("Нельзя создать чат с самим собой!");
+    }
+
+    const pairKey = userSession.accKey < friendAccKey
+      ? (userSession.accKey + "__" + friendAccKey)
+      : (friendAccKey + "__" + userSession.accKey);
+
+    const pairRef = ref(db, "friend_pairs/" + pairKey);
+    const pairSnap = await get(pairRef);
+    let secretRoomCode = "";
+
+    if (pairSnap.exists() && pairSnap.val() && pairSnap.val().roomCode) {
+      secretRoomCode = String(pairSnap.val().roomCode);
+    } else {
+      secretRoomCode = generateSecretRoomId();
+      await set(pairRef, {
+        roomCode: secretRoomCode,
+        users: {
+          [userSession.accKey]: userSession.nick,
+          [friendAccKey]: friendInfo.nick
+        },
+        createdAt: serverTimestamp()
+      });
+      await set(ref(db, "rooms/" + secretRoomCode + "/members"), {
+        [userSession.accKey]: { nick: userSession.nick, joinedAt: serverTimestamp() },
+        [friendAccKey]: { nick: friendInfo.nick, joinedAt: serverTimestamp() }
+      });
+    }
+
+    const myTitle = (customTitleRaw || "").trim() || friendInfo.nick;
+    await set(ref(db, "users/" + userSession.accKey + "/rooms/" + secretRoomCode), {
+      code: secretRoomCode,
+      title: myTitle,
+      type: "chat",
+      friendNick: friendInfo.nick,
+      friendCode: targetCode,
+      joinedAt: Date.now()
+    });
+
+    const friendRoomRef = ref(db, "users/" + friendAccKey + "/rooms/" + secretRoomCode);
+    const friendRoomSnap = await get(friendRoomRef);
+    if (!friendRoomSnap.exists()) {
+      await set(friendRoomRef, {
+        code: secretRoomCode,
+        title: userSession.nick,
+        type: "chat",
+        friendNick: userSession.nick,
+        friendCode: myFriendCode || "",
+        joinedAt: Date.now()
+      });
+    }
+
+    return { roomCode: secretRoomCode, title: myTitle };
+  }
+
   function startDirectChatWithUser(targetNick) {
+    if (!userSession || !targetNick) return;
+    if (targetNick.trim().toLowerCase() === userSession.nick.trim().toLowerCase()) return;
+    if (groupMembersModal) groupMembersModal.classList.add("hidden");
+    const targetAccEntry = Object.entries(groupParticipantsMap || {}).find(
+      ([k, v]) => (v && v.nick && v.nick.trim().toLowerCase() === targetNick.trim().toLowerCase())
+    );
+    if (!targetAccEntry) {
+      showError("Не удалось определить профиль участника");
+      return;
+    }
+    const friendAccKey = targetAccEntry[0];
+    get(ref(db, "users/" + friendAccKey + "/friendCode")).then(async (snap) => {
+      if (!snap.exists() || !snap.val()) {
+        showError("У этого участника ещё не сгенерирован код друга (пусть перезайдёт в аккаунт)");
+        return;
+      }
+      try {
+        const res = await connectWithFriendByNickAndCode(targetNick, String(snap.val()), targetNick);
+        openRoom(res.roomCode, res.title, "chat");
+      } catch (err) {
+        showError(err.message);
+      }
+    }).catch((err) => showError("Ошибка: " + err.message));
+  }
+
+  function _unusedOldStartDirectChat(targetNick) {
     if (!userSession || !targetNick) return;
     if (targetNick.trim().toLowerCase() === userSession.nick.trim().toLowerCase()) return;
     if (groupMembersModal) groupMembersModal.classList.add("hidden");
@@ -1722,10 +2146,10 @@
   function updateAddRoomPlaceholders() {
     if (!newRoomType) return;
     if (newRoomType.value === "chat") {
-      if (addRoomCardLabel) addRoomCardLabel.textContent = "Добавить друга (личный чат макс. 2 чел.)";
+      if (addRoomCardLabel) addRoomCardLabel.textContent = "Добавить друга (введи Ник друга и его 4-значный код)";
       newRoomCode.placeholder = "Ник друга (например, Саня)";
-      newRoomTitle.placeholder = "Как подписать друга (необязательно)";
-      addRoomBtn.textContent = "Добавить";
+      newRoomTitle.placeholder = "Код друга (4 цифры, например 4821)";
+      addRoomBtn.textContent = "Добавить друга";
     } else {
       if (addRoomCardLabel) addRoomCardLabel.textContent = "Войти в группу или создать";
       newRoomCode.placeholder = "Код группы (например, cgk777)";
@@ -2236,6 +2660,7 @@
     } catch (e) {}
 
     profileSubtitle.textContent = "Аккаунт: " + nick + (typeof isHostUser === "function" && isHostUser() ? " (Хост)" : "");
+    ensureMyFriendCode(accKey, nick, color);
     if (typeof hostPanel !== "undefined" && typeof isHostUser === "function") {
       if (isHostUser()) hostPanel.classList.remove("hidden");
       else hostPanel.classList.add("hidden");
@@ -2243,10 +2668,21 @@
     showScreen(roomsScreen);
     subscribeUserRooms();
 
-    set(profileRef, {
-      nick: nick,
-      color: color,
-      updatedAt: serverTimestamp()
+    get(profileRef).then((pSnap) => {
+      const pVal = pSnap.exists() ? pSnap.val() : {};
+      if (pVal.nick) userSession.nick = pVal.nick;
+      if (pVal.color) userSession.color = pVal.color;
+      if (pVal.borderColor) userSession.borderColor = pVal.borderColor;
+      if (pVal.avatar) userSession.avatar = pVal.avatar;
+      try { localStorage.setItem("cgk_session", JSON.stringify(userSession)); } catch (e) {}
+      profileSubtitle.textContent = "Аккаунт: " + userSession.nick + (typeof isHostUser === "function" && isHostUser() ? " (Хост)" : "") + (userSession.friendCode ? (" • Код: #" + userSession.friendCode) : "");
+      update(profileRef, {
+        nick: userSession.nick,
+        color: userSession.color,
+        borderColor: userSession.borderColor || userSession.color,
+        avatar: userSession.avatar || "",
+        updatedAt: serverTimestamp()
+      }).catch(() => {});
     }).catch(() => {});
 
     if (autoLastRoom) {
@@ -2313,7 +2749,7 @@
 
       const hint = document.createElement("div");
       hint.className = "room-code-hint";
-      hint.textContent = (rm.type || "chat") === "chat" ? "Личный чат (1 на 1)" : ("Код группы: " + rm.code);
+      hint.textContent = (rm.type || "chat") === "chat" ? ("Друг" + (rm.friendCode ? (" • #" + rm.friendCode) : "")) : ("Код группы: " + rm.code);
 
       details.appendChild(name);
       details.appendChild(hint);
@@ -2358,15 +2794,38 @@
   function togglePinMessage(msgKey, currentState) {
     if (!activeRoomCode) return;
     const nextState = !currentState;
+    const el = chatMessages.querySelector('[data-msg-id="' + msgKey + '"]');
+    const pBtn = el ? el.querySelectorAll(".act-btn")[1] : null;
+    pinnedList = pinnedList.filter((x) => x.id !== msgKey);
+    if (nextState) {
+      if (el) el.classList.add("pinned-msg");
+      if (pBtn) { pBtn.classList.add("pinned-active"); pBtn.title = "Открепить"; }
+      const uEl = el ? el.querySelector(".msg-sender") : null;
+      const tEl = el ? el.querySelector(".msg-text") : null;
+      pinnedList.push({
+        id: msgKey,
+        user: uEl ? uEl.textContent : (userSession ? userSession.nick : "Сообщение"),
+        text: tEl ? tEl.textContent : "[Вложение]",
+        img: el && el.querySelector(".msg-img") ? "1" : "",
+        fileData: el && el.querySelector(".file-card") ? "1" : "",
+        fileName: "файл",
+        audio: el && el.querySelector(".voice-player") ? "1" : ""
+      });
+    } else {
+      if (el) el.classList.remove("pinned-msg");
+      if (pBtn) { pBtn.classList.remove("pinned-active"); pBtn.title = "Закрепить"; }
+    }
+    renderPinnedBar();
+
+    loadRoomCache(activeRoomCode).then((c) => {
+      if (c[msgKey]) {
+        c[msgKey].pinned = nextState;
+        putMessageCache(activeRoomCode, msgKey, c[msgKey]);
+      }
+    }).catch(() => {});
+
     update(ref(db, "rooms/" + activeRoomCode + "/messages/" + msgKey), {
       pinned: nextState
-    }).then(() => {
-      loadRoomCache(activeRoomCode).then((c) => {
-        if (c[msgKey]) {
-          c[msgKey].pinned = nextState;
-          saveRoomCache(activeRoomCode, c);
-        }
-      }).catch(() => {});
     }).catch((err) => showError("Ошибка закрепа: " + err.message));
   }
 
@@ -2419,9 +2878,10 @@
     });
 
     chatRoomTitle.textContent = title;
-    chatRoomSub.textContent = activeRoomType === "chat" ? "Личный чат (до 2 чел.)" : ("Код группы: " + code);
+    chatRoomSub.textContent = activeRoomType === "chat" ? "Личный чат с другом (приватный)" : ("Код группы: " + code);
     chatMessages.innerHTML = "";
-    const roomCache = await loadRoomCache(safeCode);
+        const roomCache = await loadRoomCache(safeCode);
+    updateCurrentRoomStorage(roomCache);
     const renderedKeys = new Set();
     showScreen(chatScreen);
     applySavedWallpaper(safeCode);
@@ -2463,6 +2923,7 @@
       if (!isFromCache) {
         roomCache[msgKey] = data;
         putMessageCache(safeCode, msgKey, data);
+        updateCurrentRoomStorage(roomCache);
       }
 
       const msgTime = data.time || Date.now();
@@ -2494,8 +2955,7 @@
       if (!isMine) {
         const avatar = document.createElement("div");
         avatar.className = "msg-avatar";
-        avatar.style.backgroundColor = friendColor;
-        avatar.textContent = (data.user || "?").slice(0, 2);
+        applyAvatarVisual(avatar, data.user || "?", friendColor, data.borderColor || friendColor, data.avatar || "");
         row.appendChild(avatar);
       }
 
@@ -2545,6 +3005,11 @@
         delBtn.innerHTML = "&#128465;";
         delBtn.addEventListener("click", (e) => {
           e.stopPropagation();
+          row.remove();
+          delete roomCache[msgKey];
+          deleteMessageCache(safeCode, msgKey);
+          pinnedList = pinnedList.filter((x) => x.id !== msgKey);
+          renderPinnedBar();
           remove(ref(db, "rooms/" + safeCode + "/messages/" + msgKey)).catch((err) => {
             showError("Не удалось удалить: " + err.message);
           });
@@ -3073,17 +3538,8 @@
       }
     });
 
-    onValue(ref(db, "rooms"), (snap) => {
-      const val = snap.val();
-      const rawStr = val ? JSON.stringify(val) : "";
-      const bytes = new Blob([rawStr]).size;
-      updateStorageUI(bytes);
-      if (bytes >= AUTO_CLEAN_BYTES && activeRoomType === "group") {
-        cleanOldMessages(activeRoomCode);
-      } else if (bytes >= AUTO_CLEAN_BYTES) {
-        cleanOldMessages(null);
-      }
-    });
+    if (chatStorageText) chatStorageText.textContent = "Кэш OK";
+    if (storageInfo) storageInfo.textContent = "Оптимизированный режим";
   }
 
   function pushPayload(payload) {
@@ -3096,6 +3552,8 @@
       accKey: userSession.accKey,
       user: userSession.nick,
       color: userSession.color,
+      borderColor: userSession.borderColor || userSession.color,
+      avatar: userSession.avatar || "", 
       text: payload.text || "",
       img: payload.img || "",
       fileData: payload.fileData || "",
@@ -3485,7 +3943,7 @@
     currentRoomTab = "chat";
     tabChats.classList.add("active");
     tabGroups.classList.remove("active");
-    listSectionLabel.textContent = "Сохранённые личные чаты";
+    listSectionLabel.textContent = "Мои друзья";
     renderRoomList();
   });
 
@@ -3499,51 +3957,48 @@
 
   addRoomBtn.addEventListener("click", async () => {
     const rawInput = newRoomCode.value.trim();
-    const customTitle = newRoomTitle.value.trim();
+    const secondInput = newRoomTitle.value.trim();
     const rType = newRoomType.value;
-    if (!rawInput) {
-      showError(rType === "chat" ? "Введи ник друга!" : "Введи код группы!");
+
+    if (rType === "chat") {
+      if (!rawInput || !secondInput) {
+        showError("Для добавления друга введи и его Ник, и 4-значный код!");
+        return;
+      }
+      addRoomBtn.disabled = true;
+      const prevBtnText = addRoomBtn.textContent;
+      addRoomBtn.textContent = "Поиск...";
+      try {
+        const res = await connectWithFriendByNickAndCode(rawInput, secondInput, rawInput);
+        newRoomCode.value = "";
+        newRoomTitle.value = "";
+        currentRoomTab = "chat";
+        tabChats.classList.add("active");
+        tabGroups.classList.remove("active");
+        listSectionLabel.textContent = "Мои друзья";
+        openRoom(res.roomCode, res.title, "chat");
+      } catch (err) {
+        showError(err.message);
+      } finally {
+        addRoomBtn.disabled = false;
+        addRoomBtn.textContent = prevBtnText;
+      }
       return;
     }
 
-    let finalCode = rawInput;
-    let finalTitle = customTitle || rawInput;
-
-    if (rType === "chat") {
-      if (rawInput.toLowerCase() === userSession.nick.trim().toLowerCase()) {
-        showError("Нельзя добавить самого себя в личный чат!");
-        return;
-      }
-      finalCode = makeDirectChatCode(userSession.nick, rawInput);
-      finalTitle = customTitle || rawInput;
-      try {
-        const membersSnap = await get(ref(db, "rooms/" + finalCode + "/members"));
-        const members = membersSnap.exists() ? membersSnap.val() : {};
-        const memberKeys = Object.keys(members);
-        if (memberKeys.length >= 2 && !members[userSession.accKey]) {
-          showError("Этот личный чат уже занят двумя участниками!");
-          return;
-        }
-        await set(ref(db, "rooms/" + finalCode + "/members/" + userSession.accKey), {
-          nick: userSession.nick,
-          joinedAt: serverTimestamp()
-        });
-      } catch (e) {}
+    if (!rawInput) {
+      showError("Введи код группы!");
+      return;
     }
-
+    const finalCode = rawInput;
+    const finalTitle = secondInput || rawInput;
     newRoomCode.value = "";
     newRoomTitle.value = "";
-    currentRoomTab = rType;
-    if (rType === "group") {
-      tabGroups.classList.add("active");
-      tabChats.classList.remove("active");
-      listSectionLabel.textContent = "Сохранённые группы";
-    } else {
-      tabChats.classList.add("active");
-      tabGroups.classList.remove("active");
-      listSectionLabel.textContent = "Сохранённые личные чаты";
-    }
-    openRoom(finalCode, finalTitle, rType);
+    currentRoomTab = "group";
+    tabGroups.classList.add("active");
+    tabChats.classList.remove("active");
+    listSectionLabel.textContent = "Сохранённые группы";
+    openRoom(finalCode, finalTitle, "group");
   });
 
   backToRoomsBtn.addEventListener("click", () => {
@@ -3926,6 +4381,248 @@
   if (openRoomFilesBtn) openRoomFilesBtn.addEventListener("click", openRoomFilesCatalog);
   if (closeRoomFilesBtn) closeRoomFilesBtn.addEventListener("click", () => roomFilesModal.classList.add("hidden"));
   if (roomFilesSearchInput) roomFilesSearchInput.addEventListener("input", renderRoomFilesCatalog);
+
+    function updateCurrentRoomStorage(cacheObj) {
+    if (!chatStorageText) return;
+    try {
+      const raw = JSON.stringify(cacheObj || {});
+      const bytes = new Blob([raw]).size;
+      const mb = (bytes / (1024 * 1024)).toFixed(2);
+      chatStorageText.textContent = mb + " МБ";
+    } catch (e) {
+      chatStorageText.textContent = "0.00 МБ";
+    }
+  }
+
+  const openChatSettingsBtn = document.getElementById("open-chat-settings-btn");
+  const chatSettingsModal = document.getElementById("chat-settings-modal");
+  const closeChatSettingsBtn = document.getElementById("close-chat-settings-btn");
+  const setWallpaperBtn = document.getElementById("set-wallpaper-btn");
+  const setFilesBtn = document.getElementById("set-files-btn");
+  const setNyBtn = document.getElementById("set-ny-btn");
+  const setNeonBtn = document.getElementById("set-neon-btn");
+  const setBotBtn = document.getElementById("set-bot-btn");
+  const setClearBtn = document.getElementById("set-clear-btn");
+  const setNyState = document.getElementById("set-ny-state");
+  const setNeonState = document.getElementById("set-neon-state");
+  const setBotState = document.getElementById("set-bot-state");
+
+  function syncSettingsModalUI() {
+    if (setNyState && typeof styleState !== "undefined") {
+      setNyState.textContent = styleState.newyear ? "Вкл" : "Выкл";
+      setNyState.style.color = styleState.newyear ? "#ffe082" : "#8c9aa8";
+    }
+    if (setNeonState && typeof styleState !== "undefined") {
+      setNeonState.textContent = styleState.neon ? "Вкл" : "Выкл";
+      setNeonState.style.color = styleState.neon ? "#80deea" : "#8c9aa8";
+    }
+    if (setBotBtn) {
+      if (activeRoomType === "group") {
+        setBotBtn.classList.remove("hidden");
+        if (setBotState) {
+          setBotState.textContent = groupBotAdded ? "Подключён" : "Выключен";
+          setBotState.style.color = groupBotAdded ? "#81c784" : "#8c9aa8";
+        }
+      } else {
+        setBotBtn.classList.add("hidden");
+      }
+    }
+    if (setClearBtn && chatClearAllBtn) {
+      setClearBtn.style.display = chatClearAllBtn.style.display === "none" ? "none" : "flex";
+    }
+  }
+
+  if (openChatSettingsBtn) {
+    openChatSettingsBtn.addEventListener("click", () => {
+      syncSettingsModalUI();
+      if (chatSettingsModal) chatSettingsModal.classList.remove("hidden");
+    });
+  }
+  if (closeChatSettingsBtn) {
+    closeChatSettingsBtn.addEventListener("click", () => {
+      if (chatSettingsModal) chatSettingsModal.classList.add("hidden");
+    });
+  }
+  if (chatSettingsModal) {
+    chatSettingsModal.addEventListener("click", (e) => {
+      if (e.target === chatSettingsModal) chatSettingsModal.classList.add("hidden");
+    });
+  }
+  if (setWallpaperBtn) {
+    setWallpaperBtn.addEventListener("click", () => {
+      if (chatSettingsModal) chatSettingsModal.classList.add("hidden");
+      if (chatWallpaperBtn) chatWallpaperBtn.click();
+    });
+  }
+  if (setFilesBtn) {
+    setFilesBtn.addEventListener("click", () => {
+      if (chatSettingsModal) chatSettingsModal.classList.add("hidden");
+      if (openRoomFilesBtn) openRoomFilesBtn.click();
+    });
+  }
+  if (setNyBtn) {
+    setNyBtn.addEventListener("click", () => {
+      if (chatNyBtn) chatNyBtn.click();
+      syncSettingsModalUI();
+    });
+  }
+  if (setNeonBtn) {
+    setNeonBtn.addEventListener("click", () => {
+      if (chatNeonBtn) chatNeonBtn.click();
+      syncSettingsModalUI();
+    });
+  }
+  if (setBotBtn) {
+    setBotBtn.addEventListener("click", () => {
+      if (toggleGroupBotBtn) toggleGroupBotBtn.click();
+      setTimeout(syncSettingsModalUI, 250);
+    });
+  }
+  if (setClearBtn) {
+    setClearBtn.addEventListener("click", () => {
+      if (chatSettingsModal) chatSettingsModal.classList.add("hidden");
+      if (chatClearAllBtn) chatClearAllBtn.click();
+    });
+  }
+
+    const openAccountSettingsBtn = document.getElementById("open-account-settings-btn");
+  const accountSettingsModal = document.getElementById("account-settings-modal");
+  const closeAccountSettingsBtn = document.getElementById("close-account-settings-btn");
+  const accAvatarPreview = document.getElementById("acc-avatar-preview");
+  const accAvatarInput = document.getElementById("acc-avatar-input");
+  const accPickAvatarBtn = document.getElementById("acc-pick-avatar-btn");
+  const accClearAvatarBtn = document.getElementById("acc-clear-avatar-btn");
+  const accModalFriendCode = document.getElementById("acc-modal-friend-code");
+  const accCopyCodeBtn = document.getElementById("acc-copy-code-btn");
+  const accEditNick = document.getElementById("acc-edit-nick");
+  const accEditColor = document.getElementById("acc-edit-color");
+  const accEditBorder = document.getElementById("acc-edit-border");
+  const accSaveSettingsBtn = document.getElementById("acc-save-settings-btn");
+
+  let draftAvatarData = "";
+  let usersProfileCache = {};
+
+  function applyAvatarVisual(el, nickStr, colorStr, borderStr, avatarUrl) {
+    if (!el) return;
+    const c = colorStr || "#64b5f6";
+    const b = borderStr || c;
+    el.style.border = "2px solid " + b;
+    if (avatarUrl) {
+      el.style.backgroundImage = 'url("' + avatarUrl + '")';
+      el.style.backgroundColor = "#17212b";
+      el.textContent = "";
+    } else {
+      el.style.backgroundImage = "none";
+      el.style.backgroundColor = c;
+      el.textContent = (nickStr || "?").slice(0, 2);
+    }
+  }
+
+  function refreshAccountPreview() {
+    if (!accAvatarPreview) return;
+    const n = (accEditNick ? accEditNick.value.trim() : "") || (userSession ? userSession.nick : "?");
+    const c = accEditColor ? accEditColor.value : "#64b5f6";
+    const b = accEditBorder ? accEditBorder.value : c;
+    applyAvatarVisual(accAvatarPreview, n, c, b, draftAvatarData);
+    accAvatarPreview.style.borderWidth = "3px";
+  }
+
+  if (openAccountSettingsBtn) {
+    openAccountSettingsBtn.addEventListener("click", () => {
+      if (!userSession) return;
+      draftAvatarData = userSession.avatar || "";
+      if (accEditNick) accEditNick.value = userSession.nick || "";
+      if (accEditColor) accEditColor.value = userSession.color || "#64b5f6";
+      if (accEditBorder) accEditBorder.value = userSession.borderColor || userSession.color || "#64b5f6";
+      if (accModalFriendCode) accModalFriendCode.textContent = userSession.friendCode ? ("#" + userSession.friendCode) : "#----";
+      refreshAccountPreview();
+      if (accountSettingsModal) accountSettingsModal.classList.remove("hidden");
+    });
+  }
+  if (closeAccountSettingsBtn) {
+    closeAccountSettingsBtn.addEventListener("click", () => {
+      if (accountSettingsModal) accountSettingsModal.classList.add("hidden");
+    });
+  }
+  if (accountSettingsModal) {
+    accountSettingsModal.addEventListener("click", (e) => {
+      if (e.target === accountSettingsModal) accountSettingsModal.classList.add("hidden");
+    });
+  }
+  if (accEditNick) accEditNick.addEventListener("input", refreshAccountPreview);
+  if (accEditColor) accEditColor.addEventListener("input", refreshAccountPreview);
+  if (accEditBorder) accEditBorder.addEventListener("input", refreshAccountPreview);
+
+  if (accPickAvatarBtn && accAvatarInput) {
+    accPickAvatarBtn.addEventListener("click", () => accAvatarInput.click());
+    accAvatarInput.addEventListener("change", async (e) => {
+      const f = e.target.files && e.target.files[0];
+      accAvatarInput.value = "";
+      if (!f) return;
+      try {
+        draftAvatarData = await compressImage(f, 220, 0.78);
+        refreshAccountPreview();
+      } catch (err) {
+        showError("Ошибка загрузки фото: " + err.message);
+      }
+    });
+  }
+  if (accClearAvatarBtn) {
+    accClearAvatarBtn.addEventListener("click", () => {
+      draftAvatarData = "";
+      refreshAccountPreview();
+    });
+  }
+  if (accCopyCodeBtn) {
+    accCopyCodeBtn.addEventListener("click", () => {
+      if (!userSession || !userSession.friendCode) return;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(userSession.friendCode).catch(() => {});
+      }
+      showError("Код друга #" + userSession.friendCode + " скопирован!");
+    });
+  }
+  if (accSaveSettingsBtn) {
+    accSaveSettingsBtn.addEventListener("click", async () => {
+      if (!userSession) return;
+      const newNick = (accEditNick ? accEditNick.value.trim() : "") || userSession.nick;
+      const newColor = accEditColor ? accEditColor.value : userSession.color;
+      const newBorder = accEditBorder ? accEditBorder.value : newColor;
+      accSaveSettingsBtn.disabled = true;
+      accSaveSettingsBtn.textContent = "Сохранение...";
+      try {
+        userSession.nick = newNick;
+        userSession.color = newColor;
+        userSession.borderColor = newBorder;
+        userSession.avatar = draftAvatarData;
+        try { localStorage.setItem("cgk_session", JSON.stringify(userSession)); } catch (e) {}
+        profileSubtitle.textContent = "Аккаунт: " + newNick + (isHostUser() ? " (Хост)" : "") + (userSession.friendCode ? (" • Код: #" + userSession.friendCode) : "");
+        await update(ref(db, "users/" + userSession.accKey + "/profile"), {
+          nick: newNick,
+          color: newColor,
+          borderColor: newBorder,
+          avatar: draftAvatarData,
+          updatedAt: serverTimestamp()
+        });
+        if (userSession.friendCode) {
+          await update(ref(db, "friend_codes/" + userSession.friendCode), {
+            nick: newNick,
+            nickLower: newNick.trim().toLowerCase(),
+            color: newColor,
+            borderColor: newBorder,
+            avatar: draftAvatarData
+          });
+        }
+        if (accountSettingsModal) accountSettingsModal.classList.add("hidden");
+        showError("Настройки аккаунта сохранены!");
+      } catch (err) {
+        showError("Ошибка сохранения: " + err.message);
+      } finally {
+        accSaveSettingsBtn.disabled = false;
+        accSaveSettingsBtn.textContent = "Сохранить изменения";
+      }
+    });
+  }
 
   initSystemMonitor();
 
